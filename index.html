@@ -1,0 +1,687 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>Forever, My Darling ♡</title>
+<meta name="description" content="An entire little universe, built for one girl. Letters, gardens, reasons, games and a secret room." />
+<meta name="theme-color" content="#170B13" media="(prefers-color-scheme: dark)" />
+<meta name="theme-color" content="#3B0A1E" media="(prefers-color-scheme: light)" />
+<meta name="color-scheme" content="dark" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+<meta name="apple-mobile-web-app-title" content="My Darling" />
+<meta name="application-name" content="Forever, My Darling" />
+<meta name="format-detection" content="telephone=no" />
+<link rel="manifest" href="manifest.webmanifest" />
+<link rel="apple-touch-icon" sizes="180x180" href="assets/icons/apple-touch-icon.png" />
+<link rel="icon" type="image/png" sizes="32x32" href="assets/icons/favicon-32.png" />
+<link rel="icon" type="image/png" sizes="16x16" href="assets/icons/favicon-16.png" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23FFF6F0'/%3E%3Cstop offset='.5' stop-color='%23F4C6D4'/%3E%3Cstop offset='1' stop-color='%23D88FA5'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='100' height='100' rx='24' fill='%23170B13'/%3E%3Cpath fill='url(%23g)' d='M50 84S20 63 20 43C20 32 28 24 38 24c5 0 9 2.6 12 5.6C53 26.6 57 24 62 24c10 0 18 8 18 19 0 20-30 41-30 41z'/%3E%3C/svg%3E" />
+<link rel="stylesheet" href="assets/fonts/fonts-inline.css" />
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<!-- shared svg defs -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="heartGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FFF6F0"/><stop offset="42%" stop-color="#F4C6D4"/>
+      <stop offset="78%" stop-color="#D88FA5"/><stop offset="100%" stop-color="#D8B77A"/>
+    </linearGradient>
+    <radialGradient id="heartGlass" cx="0.35" cy="0.3" r="0.8">
+      <stop offset="0%" stop-color="rgba(255,255,255,.95)"/>
+      <stop offset="45%" stop-color="rgba(244,198,212,.85)"/>
+      <stop offset="100%" stop-color="rgba(216,143,165,.55)"/>
+    </radialGradient>
+  </defs>
+</svg>
+
+<!-- ══════════════ GRAND OPENING ══════════════ -->
+<div id="opening">
+  <canvas class="stars" id="starCanvas" aria-hidden="true"></canvas>
+  <div class="scatter" id="scatter" aria-hidden="true"></div>
+  <div class="open-inner">
+    <div class="glass-heart">
+      <span class="ring"></span><span class="ring"></span><span class="ring"></span>
+      <svg viewBox="0 0 100 100" aria-hidden="true">
+        <path class="beating" fill="url(#heartGlass)" stroke="rgba(255,255,255,.85)" stroke-width="1.2"
+              d="M50 86S14 61 14 38.5C14 25 24.5 15 36.5 15c6.9 0 11.3 3.4 13.5 6.2C52.2 18.4 56.6 15 63.5 15 75.5 15 86 25 86 38.5 86 61 50 86 50 86z"/>
+        <ellipse cx="36" cy="33" rx="7" ry="11" fill="rgba(255,255,255,.55)" transform="rotate(-24 36 33)"/>
+      </svg>
+    </div>
+    <p class="open-line1" id="openLine1"></p>
+    <p class="open-line2" id="openLine2"></p>
+    <button class="btn gold" id="enterBtn">Enter, my darling</button>
+    <p class="open-hint">a garden made of glass · for one girl only</p>
+  </div>
+</div>
+
+<!-- ══════════════ ATMOSPHERE ══════════════ -->
+<div class="bokeh" id="bokeh" aria-hidden="true"></div>
+<div class="ambient" aria-hidden="true">
+  <span class="blob b1"></span><span class="blob b2"></span><span class="blob b3"></span>
+</div>
+<canvas id="petals" aria-hidden="true"></canvas>
+<div class="spotlight" aria-hidden="true"></div>
+
+<!-- ══════════════ TOP BAR ══════════════ -->
+<header class="topbar" id="topbar">
+  <div class="brand"><span class="dot"></span> <span class="brand-full">forever, my darling</span><span class="brand-short">my darling</span> <small id="brandSub">us, in glass</small></div>
+  <p class="greet" id="greetTop">Good evening, meri jaan.</p>
+  <div class="topbar-actions">
+    <button class="icon-btn" id="soundBtn" aria-pressed="false" aria-label="Toggle gentle interaction sounds" title="gentle sounds">♪</button>
+    <button class="icon-btn" id="musicBtn" aria-pressed="false" aria-label="Show music player" title="music">♫</button>
+    <button class="icon-btn" id="menuBtn" aria-expanded="false" aria-controls="drawer"><span class="menu-word">Menu</span> ☰</button>
+  </div>
+</header>
+
+<!-- ══════════════ DRAWER ══════════════ -->
+<div class="drawer" id="drawer" role="dialog" aria-modal="true" aria-label="Rooms of this universe">
+  <div class="drawer-panel">
+    <div class="drawer-head">
+      <span class="drawer-title">Rooms</span>
+      <button class="icon-btn" id="drawerClose" aria-label="Close menu">✕</button>
+    </div>
+    <ul class="drawer-list" id="drawerList"></ul>
+    <div class="drawer-foot">
+      <div class="hairline"></div>
+      <span>built for <span data-her>Meri Jaan</span> · every lifetime, on purpose</span>
+      <span id="drawerNote" class="muted">press Esc to close</span>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════ MAIN ══════════════ -->
+<main>
+
+  <!-- ░░ 1 · OUR UNIVERSE ░░ -->
+  <section class="view active" id="view-universe" aria-labelledby="h-universe">
+    <div class="wrap">
+      <div class="hero-grid">
+        <div class="hero-card glass">
+          <span class="pill">✦ an invitation, sealed in glass</span>
+          <h1 id="h-universe">Heyyy,<br><span class="shine script" data-her>meri jaan</span>…</h1>
+          <p class="hand" id="greetMain">Welcome home, sweetheart.</p>
+          <p class="lede">This is not a website. It's a room I built, a garden I planted, fifteen letters I sealed, a hundred reasons I counted, and a couple of games I invented so you'd stay a little longer.</p>
+          <div class="hero-actions">
+            <button class="btn gold" data-goto="letters">Open my letters ✉</button>
+            <button class="btn ghost" id="heroRandom">Surprise me ✦</button>
+          </div>
+          <div class="hairline"></div>
+          <p class="muted" style="font-size:.8rem;letter-spacing:.02em">
+            <span id="daysTogether">—</span> days of you. <span id="greetTicker" class="gold"></span>
+          </p>
+        </div>
+
+        <div class="orb-card glass">
+          <span class="glow"></span><span class="ring a"></span><span class="ring b"></span>
+          <div class="orb-heart"><svg viewBox="0 0 100 100" aria-hidden="true" style="filter:drop-shadow(0 0 30px rgba(244,198,212,.55))">
+            <path class="beating" fill="url(#heartGlass)" stroke="rgba(255,255,255,.8)" stroke-width="1.1" d="M50 86S14 61 14 38.5C14 25 24.5 15 36.5 15c6.9 0 11.3 3.4 13.5 6.2C52.2 18.4 56.6 15 63.5 15 75.5 15 86 25 86 38.5 86 61 50 86 50 86z"/>
+            <ellipse cx="36" cy="33" rx="7" ry="11" fill="rgba(255,255,255,.5)" transform="rotate(-24 36 33)"/>
+          </svg></div>
+          <p class="hand" style="position:absolute;bottom:16px;left:0;right:0;text-align:center;font-size:1.05rem;color:rgba(255,246,240,.85)">“I made you a universe. It's small. It's yours.”</p>
+        </div>
+      </div>
+
+      <div class="stat-row">
+        <div class="stat glass-soft"><div class="n shine" id="statDays">0</div><div class="l">days of us</div></div>
+        <div class="stat glass-soft"><div class="n shine" id="statLetters">0</div><div class="l">letters opened</div></div>
+        <div class="stat glass-soft"><div class="n shine" id="statKisses">0</div><div class="l">kisses given</div></div>
+        <div class="stat glass-soft"><div class="n shine" id="statFavs">0</div><div class="l">favourite reasons</div></div>
+      </div>
+
+      <div class="today-card glass">
+        <div class="head-row">
+          <div>
+            <span class="kicker">today's reason</span>
+            <p class="q" id="todayReason">—</p>
+          </div>
+          <button class="btn sm ghost" id="todayReroll">Another one ↻</button>
+        </div>
+      </div>
+
+      <div class="tile-grid" id="tileGrid"></div>
+    </div>
+  </section>
+
+  <!-- ░░ 2 · LOVE LETTERS ░░ -->
+  <section class="view" id="view-letters" aria-labelledby="h-letters">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">the letter collection</span>
+        <h2 id="h-letters">Fifteen letters,<br>sealed for <span class="shine hand">specific feelings</span></h2>
+        <p class="lede">Don't read them all at once. They're medicine, not snacks. Each one opens only the door it was written for — and each has its own wax seal, because I have a dramatic streak.</p>
+        <div class="flourish"><span class="line"></span>✉<span class="line"></span></div>
+      </div>
+      <div class="letters-grid" id="lettersGrid"></div>
+      <p class="progress-line"><span id="lettersProgress">0 / 15 opened</span><span class="meter"><i id="lettersMeter"></i></span><span id="lettersHint" class="dim">they'll remember which ones you've opened</span></p>
+    </div>
+  </section>
+
+  <!-- ░░ 3 · 100 REASONS ░░ -->
+  <section class="view" id="view-reasons" aria-labelledby="h-reasons">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">one hundred reasons</span>
+        <h2 id="h-reasons">A hundred reasons,<br><span class="shine hand">ten categories</span>, one girl</h2>
+        <p class="lede">Tap a card to turn it over. Star the ones you want to keep — they're saved on this device, and the progress bar is for me as much as you.</p>
+      </div>
+      <div class="reason-bar">
+        <div class="tabs" id="reasonTabs"></div>
+        <div style="margin-left:auto;display:flex;gap:8px;flex-wrap:wrap">
+          <button class="btn xs ghost" id="reasonFav" aria-pressed="false">♥ Favourites <span id="favCount">0</span></button>
+          <button class="btn xs gold" id="reasonRandom">Random reason ✦</button>
+        </div>
+      </div>
+      <div class="reason-grid" id="reasonGrid"></div>
+      <div class="progress-line"><span id="reasonProgress">0 / 100 revealed</span><span class="meter"><i id="reasonMeter"></i></span><span class="dim" id="reasonPct">0%</span></div>
+      <div class="random-card glass">
+        <span class="kicker">pulled at random, just now</span>
+        <p class="rq hand" id="reasonSpotlight">Press “Random reason” and I'll say something true about you.</p>
+        <div><button class="btn sm ghost" id="reasonReroll">Another ↻</button></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ░░ 4 · MEMORIES ░░ -->
+  <section class="view" id="view-memories" aria-labelledby="h-memories">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">our memories</span>
+        <h2 id="h-memories">The photo wall,<br><span class="shine hand">waiting for us</span></h2>
+        <p class="lede">These are placeholders — I refuse to invent memories we haven't made yet. Drop your real photographs into <code class="gold">config.js → memories</code> and every frame fills itself with us.</p>
+      </div>
+      <div class="masonry" id="masonry"></div>
+    </div>
+  </section>
+
+  <!-- ░░ 5 · LOVE GARDEN ░░ -->
+  <section class="view" id="view-garden" aria-labelledby="h-garden">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">the love garden</span>
+        <h2 id="h-garden">Everything here<br><span class="shine hand">grows toward you</span></h2>
+        <p class="lede">A rose that blooms when you touch it, eight flowers that each hold one feeling, a jar of forty-four tiny hearts, and one flower that never wilts.</p>
+      </div>
+
+      <div class="garden-stage">
+        <div class="rose-card glass">
+          <div class="rose-stage" id="roseStage"></div>
+          <p class="rose-caption" id="roseCaption">tap the rose, darling. it's shy.</p>
+        </div>
+
+        <div class="flowers-col">
+          <div class="card glass">
+            <span class="kicker">the garden of compliments</span>
+            <div class="flower-grid" id="flowerGrid" style="margin-top:12px"></div>
+            <div class="compliment-box" id="complimentBox">
+              <span class="cb-t">Pick a flower</span>
+              <span class="cb-x">Each one is a feeling with a compliment attached.</span>
+            </div>
+          </div>
+
+          <div class="card glass">
+            <div class="head-row">
+              <div>
+                <span class="kicker">the love jar</span>
+                <h3 style="margin-top:6px">Forty-four hearts, one message each</h3>
+              </div>
+              <span class="pill">tap the jar</span>
+            </div>
+            <div style="display:grid;grid-template-columns:auto 1fr;gap:16px;align-items:center;margin-top:12px">
+              <button id="jarBtn" aria-label="Open the love jar for a random message" style="width:136px">
+                <svg viewBox="0 0 220 300" aria-hidden="true" style="width:100%;height:auto;filter:drop-shadow(0 16px 26px rgba(8,3,6,.65))">
+                  <defs>
+                    <linearGradient id="jarG" x1="0" y1="0" x2="1" y2="1">
+                      <stop offset="0%" stop-color="rgba(255,246,240,.34)"/>
+                      <stop offset="45%" stop-color="rgba(216,143,165,.16)"/>
+                      <stop offset="100%" stop-color="rgba(255,246,240,.10)"/>
+                    </linearGradient>
+                    <radialGradient id="heartGlow"><stop offset="0%" stop-color="#FFF6F0"/><stop offset="55%" stop-color="#F9D6E0"/><stop offset="100%" stop-color="#D88FA5"/></radialGradient>
+                    <filter id="jarBlur" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="5"/></filter>
+                  </defs>
+                  <ellipse cx="110" cy="288" rx="62" ry="9" fill="rgba(8,3,6,.5)" filter="url(#jarBlur)"/>
+                  <rect x="86" y="18" width="48" height="16" rx="7" fill="rgba(216,183,122,.55)" stroke="rgba(255,255,255,.45)"/>
+                  <rect x="92" y="30" width="36" height="20" rx="5" fill="url(#jarG)" stroke="rgba(255,255,255,.35)"/>
+                  <path d="M66 56c0-6 8-10 16-10h56c8 0 16 4 16 10v16c0 10-6 16-12 21 14 14 28 34 28 72v85c0 16-12 26-28 26H78c-16 0-28-10-28-26v-85c0-38 14-58 28-72-6-5-12-11-12-21V56z"
+                        fill="url(#jarG)" stroke="rgba(255,255,255,.42)" stroke-width="1.6"/>
+                  <path d="M70 108h80c16 0 26 14 26 36v88c0 13-9 20-22 20H78c-13 0-22-7-22-20v-88c0-22 10-36 26-36z" fill="rgba(216,143,165,.13)"/>
+                  <g id="jarHearts"></g>
+                  <ellipse cx="110" cy="200" rx="44" ry="60" fill="rgba(244,198,212,.13)" filter="url(#jarBlur)"/>
+                  <path d="M60 120c-2 30-2 60-1 96" stroke="rgba(255,255,255,.45)" stroke-width="3" stroke-linecap="round" fill="none"/>
+                </svg>
+              </button>
+              <div class="compliment-box" id="jarNote" style="min-height:120px">
+                <span class="cb-t">The jar is full</span>
+                <span class="cb-x">Shake one loose, babe. They don't run out.</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="eternal glass">
+        <div class="ec">
+          <span class="kicker" id="eternalKicker">the eternal rose</span>
+          <h3 id="eternalTitle">The Eternal Rose</h3>
+          <p class="lede" id="eternalBody"></p>
+        </div>
+        <div style="display:grid;justify-items:center;gap:8px">
+          <button class="icon-btn" id="eternalBtn" style="width:58px;height:58px;font-size:1.5rem" aria-label="Tend the eternal rose">🌹</button>
+          <span class="kicker" id="eternalTends">tended 0 times</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ░░ 6 · LOVE ARCADE ░░ -->
+  <section class="view" id="view-arcade" aria-labelledby="h-arcade">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">the love arcade</span>
+        <h2 id="h-arcade">Five games.<br><span class="shine hand">No losing</span>, technically.</h2>
+        <p class="lede">Built so you'd have a reason to stay on this page. High scores are saved on your device — mostly so I can be smug about them later.</p>
+      </div>
+      <div class="arcade-grid" id="arcadeCards"></div>
+
+      <!-- catch -->
+      <div class="game-stage" id="game-catch" style="margin-top:18px">
+        <div class="game-panel glass">
+          <div class="game-top">
+            <h3>Catch the Hearts</h3>
+            <div class="game-hud">
+              <span class="hud-chip">score <b id="catchScore">0</b></span>
+              <span class="hud-chip">time <b id="catchTime">30</b>s</span>
+              <span class="hud-chip">best <b id="catchBest">0</b></span>
+            </div>
+          </div>
+          <p class="lede" style="font-size:.9rem">Tap or click the falling hearts. Roses are worth 3. Little stars are decoys and will not help you, which is also true in life.</p>
+          <div class="catch-area" id="catchArea"></div>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center">
+            <button class="btn sm gold" id="catchStart">Start game</button>
+            <button class="btn sm ghost" data-close-game>Back to arcade</button>
+            <span class="dim" id="catchMsg" style="font-size:.8rem"></span>
+          </div>
+        </div>
+      </div>
+
+      <!-- find -->
+      <div class="game-stage" id="game-find" style="margin-top:18px">
+        <div class="game-panel glass">
+          <div class="game-top">
+            <h3>Find My Favourite Girl</h3>
+            <div class="game-hud">
+              <span class="hud-chip">tries <b id="findTries">0</b>/5</span>
+              <span class="hud-chip">found <b id="findWins">0</b></span>
+            </div>
+          </div>
+          <p class="lede" style="font-size:.9rem" id="findHint">One card hides her. Look for the one that feels warm.</p>
+          <div class="find-grid" id="findGrid"></div>
+          <div style="display:flex;gap:10px;flex-wrap:wrap">
+            <button class="btn sm ghost" id="findReset">New round ↻</button>
+            <button class="btn sm ghost" data-close-game>Back to arcade</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- quiz -->
+      <div class="game-stage" id="game-quiz" style="margin-top:18px">
+        <div class="game-panel glass">
+          <div class="game-top">
+            <h3>The Love Quiz</h3>
+            <div class="game-hud">
+              <span class="hud-chip">question <b id="quizIdx">1</b>/8</span>
+              <span class="hud-chip">score <b id="quizScore">0</b></span>
+            </div>
+          </div>
+          <p class="quiz-q" id="quizQ">—</p>
+          <div class="quiz-opts" id="quizOpts"></div>
+          <p class="quiz-feedback" id="quizFb">Answer honestly. There are no wrong answers, only revealing ones.</p>
+          <div style="display:flex;gap:10px;flex-wrap:wrap">
+            <button class="btn sm ghost" id="quizRestart">Start over ↻</button>
+            <button class="btn sm ghost" data-close-game>Back to arcade</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- match -->
+      <div class="game-stage" id="game-match" style="margin-top:18px">
+        <div class="game-panel glass">
+          <div class="game-top">
+            <h3>Memory Matching</h3>
+            <div class="game-hud">
+              <span class="hud-chip">pairs <b id="mmPairs">0</b>/8</span>
+              <span class="hud-chip">moves <b id="mmMoves">0</b></span>
+              <span class="hud-chip">best <b id="mmBest">—</b></span>
+            </div>
+          </div>
+          <div class="mm-grid" id="mmGrid"></div>
+          <div style="display:flex;gap:10px;flex-wrap:wrap">
+            <button class="btn sm gold" id="mmReset">Shuffle</button>
+            <button class="btn sm ghost" data-close-game>Back to arcade</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- wheel -->
+      <div class="game-stage" id="game-wheel" style="margin-top:18px">
+        <div class="game-panel glass">
+          <div class="game-top">
+            <h3>Spin the Wheel of Affection</h3>
+            <div class="game-hud"><span class="hud-chip">spins <b id="wheelSpins">0</b></span></div>
+          </div>
+          <div class="wheel-wrap">
+            <div class="wheel-holder">
+              <span class="wheel-pin">▼</span>
+              <div class="wheel" id="wheel"></div>
+              <div class="wheel-labels" id="wheelLabels"></div>
+              <div class="wheel-hub">♡</div>
+            </div>
+            <button class="btn sm gold" id="wheelSpin">Spin</button>
+            <p class="wheel-result hand" id="wheelResult">Eight prizes. All of them you.</p>
+            <button class="btn sm ghost" data-close-game>Back to arcade</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ░░ 7 · NAUGHTY CORNER ░░ -->
+  <section class="view" id="view-naughty" aria-labelledby="h-naughty">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">the naughty corner</span>
+        <h2 id="h-naughty">Flirtatious,<br><span class="shine hand">entirely her fault</span></h2>
+        <p class="lede">Tasteful, teasing, and absolutely not sorry. Everything in this room is safe to open in public — with the possible exception of your face while reading it.</p>
+      </div>
+      <div class="naughty-grid">
+
+        <div class="card glass ncard">
+          <span class="n-tag">01 · compliment generator</span>
+          <h3>Say something dangerous</h3>
+          <p class="n-out" id="naughtyOut">Press the button. I'll be inappropriate about how pretty you are.</p>
+          <button class="btn sm" id="naughtyBtn">Flirt with me</button>
+        </div>
+
+        <div class="card glass ncard" id="kissCard">
+          <span class="n-tag">02 · the kiss counter</span>
+          <h3>Kisses delivered</h3>
+          <div class="count-big shine" id="kissCount">0</div>
+          <p class="n-out" id="kissMsg" style="min-height:1.6em">Not one kiss yet. That's a scandal.</p>
+          <button class="btn sm gold" id="kissGive">Give me a kiss 💋</button>
+        </div>
+
+        <div class="card glass ncard" id="hugCard">
+          <span class="n-tag">03 · virtual hugs</span>
+          <h3>A hug, delivered</h3>
+          <p class="n-out" id="hugMsg">Press and hold your own hand for three seconds. That's the protocol.</p>
+          <button class="btn sm" id="hugBtn">Hug me</button>
+        </div>
+
+        <div class="card glass ncard">
+          <span class="n-tag">04 · attention</span>
+          <h3>Two buttons, no dignity</h3>
+          <p class="n-out" id="attentionOut">Choose your crime.</p>
+          <div style="display:flex;gap:8px;flex-wrap:wrap">
+            <button class="btn xs gold" id="attentionBtn">I need attention, baby.</button>
+            <button class="btn xs ghost" id="comeBtn">Come here, darling.</button>
+          </div>
+        </div>
+
+        <div class="card glass ncard">
+          <span class="n-tag">05 · how badly do you miss me?</span>
+          <h3>Be honest</h3>
+          <input type="range" class="miss-range" id="missRange" min="0" max="5" step="1" value="2" aria-label="How badly do you miss me" />
+          <div class="miss-labels" id="missLabels"></div>
+          <p class="n-out" id="missOut">A little is still a lot in dog years.</p>
+        </div>
+
+        <div class="card glass ncard">
+          <span class="n-tag">06 · playful challenges</span>
+          <h3>I dare you</h3>
+          <p class="n-out" id="challengeOut">Seven dares. Do one and tell me.</p>
+          <button class="btn sm" id="challengeBtn">Give me a dare</button>
+        </div>
+
+        <div class="card glass ncard">
+          <span class="n-tag">07 · flirty questions</span>
+          <h3>Answer carefully</h3>
+          <p class="n-out" id="questionOut">I'm going to ask you something. Be honest.</p>
+          <button class="btn sm" id="questionBtn">Ask me something</button>
+        </div>
+
+        <div class="card glass ncard">
+          <span class="n-tag">08 · teasing</span>
+          <h3>One more line</h3>
+          <p class="n-out" id="teaseOut">Careful, baby. You're giving me ideas.</p>
+          <button class="btn sm ghost" id="teaseBtn">Tease me</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ░░ 8 · LITTLE SURPRISES ░░ -->
+  <section class="view" id="view-surprises" aria-labelledby="h-surprises">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">little surprises</span>
+        <h2 id="h-surprises">Nine small gifts,<br><span class="shine hand">wrapped in glass</span></h2>
+        <p class="lede">Open them in any order. Some are confessions, some are promises, one is just me being silly because you like it when I am.</p>
+      </div>
+      <div class="gift-grid" id="giftGrid"></div>
+      <div class="flourish" style="margin-top:34px"><span class="line"></span>✦<span class="line"></span></div>
+      <p class="lede" style="margin-top:14px">And when you're ready — there's a whole cinematic ending waiting at the bottom of <button class="gold" data-goto="future" style="text-decoration:underline;letter-spacing:.02em">Our Future</button>.</p>
+    </div>
+  </section>
+
+  <!-- ░░ 9 · OUR FUTURE + CALENDAR ░░ -->
+  <section class="view" id="view-future" aria-labelledby="h-future">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">the future with you</span>
+        <h2 id="h-future">Things I intend<br>to do <span class="shine hand">with you</span></h2>
+        <p class="lede">Not grand promises. A working list of small, specific, completely achievable plans — plus the dates we already keep.</p>
+      </div>
+
+      <div class="timeline" id="timeline"></div>
+
+      <div class="sec-head" style="margin-top:52px">
+        <span class="eyebrow">the love calendar</span>
+        <h2>Our dates, <span class="shine hand">kept</span></h2>
+        <p class="lede">Her birthday, our anniversary, and the small invented holidays we refuse to give up. Click a glowing day for the details.</p>
+      </div>
+
+      <div class="cal-wrap">
+        <div class="cal-card glass">
+          <div class="cal-head">
+            <button class="icon-btn" id="calPrev" aria-label="Previous month">‹</button>
+            <span class="cal-title" id="calTitle">—</span>
+            <button class="icon-btn" id="calNext" aria-label="Next month">›</button>
+          </div>
+          <div class="cal-grid" id="calGrid"></div>
+          <div class="cal-detail" id="calDetail">
+            <div class="cd-t">Nothing selected</div>
+            <div class="cd-n">Tap a glowing date, my love.</div>
+          </div>
+        </div>
+        <div class="card glass">
+          <span class="kicker">every date that matters</span>
+          <div class="event-list" id="eventList" style="margin-top:12px"></div>
+        </div>
+      </div>
+
+      <div class="final-cta glass" style="margin-top:40px;padding:clamp(30px,5vw,60px);display:grid;gap:18px;justify-items:center;text-align:center">
+        <span class="eyebrow">the last room</span>
+        <h2 style="max-width:22ch">There's one more thing<br><span class="shine hand">I need to say</span>.</h2>
+        <p class="lede" style="text-align:center">Petals, moonlight, and a sentence I've been holding since the day I met you. Best with sound on.</p>
+        <button class="btn gold" id="finaleBtn" style="padding:16px 34px">Open the finale ✦</button>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <div class="foot-card glass">
+      <div class="foot-top">
+        <div>
+          <span class="kicker">forever, my darling</span>
+          <p class="hand" style="font-size:1.25rem;margin-top:6px">Every room is open to you. Every lifetime, on purpose.</p>
+        </div>
+        <button class="btn sm gold" id="footFinale">Open the finale ✦</button>
+      </div>
+      <div class="hairline"></div>
+      <nav class="foot-links" id="footLinks" aria-label="Rooms"></nav>
+      <div class="hairline"></div>
+      <p class="foot-meta">built with too much love · <span data-her>Meri Jaan</span> · no occasion required</p>
+    </div>
+  </div>
+</footer>
+
+
+<!-- ══════════════ SECRET HEART (the hidden door) ══════════════ -->
+<button class="secret-heart" id="secretHeart" aria-label="A small glowing heart. It seems to want attention." title="…">♥</button>
+
+<!-- ══════════════ MUSIC DOCK ══════════════ -->
+<aside class="music-dock" id="musicDock" aria-label="Music player">
+  <div class="dock-art"><img src="assets/images/art-cover.jpg" alt="Album artwork: a rose against a pale moon" /></div>
+  <div class="dock-meta">
+    <div class="dock-title" id="trackTitle">Midnight Garden</div>
+    <div class="dock-sub" id="trackSub">for you, always</div>
+  </div>
+  <div class="dock-controls">
+    <button id="playBtn" aria-label="Play" aria-pressed="false">▶</button>
+    <button id="nextBtn" aria-label="Next track">⏭</button>
+    <button class="dock-min" id="dockMin" aria-label="Hide the music player">✕</button>
+  </div>
+  <div class="dock-bar" id="dockBar" role="progressbar" aria-label="Track progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i id="dockFill"></i></div>
+  <div class="dock-volume"><span aria-hidden="true">🔈</span><input type="range" id="volume" min="0" max="100" value="55" aria-label="Volume" /></div>
+</aside>
+
+<!-- ══════════════ MODALS ══════════════ -->
+<div class="modal" id="letterModal" role="dialog" aria-modal="true" aria-label="A letter">
+  <div class="modal-inner" id="letterModalInner">
+    <button class="modal-close" id="letterClose" aria-label="Close letter">✕</button>
+    <div class="letter-head"><span class="fl letter-deco" style="position:static">✿</span><h2 class="letter-title" id="letterTitle">—</h2><span class="fl letter-deco" style="position:static">✿</span></div>
+    <div class="hairline" style="background:linear-gradient(90deg,transparent,rgba(216,183,122,.8),transparent);margin-bottom:16px"></div>
+    <div class="letter-body" id="letterBody"></div>
+    <div class="letter-sign" id="letterSign">—</div>
+    <div class="letter-meta">written under moonlight · kept in glass</div>
+  </div>
+</div>
+
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Photograph">
+  <button class="icon-btn lb-close" id="lbClose" aria-label="Close photo">✕</button>
+  <div>
+    <img id="lbImg" alt="" />
+    <p class="lb-cap" id="lbCap"></p>
+  </div>
+</div>
+
+<!-- ══════════════ SECRET ROOM ══════════════ -->
+<div id="secretRoom" role="dialog" aria-modal="true" aria-label="The secret room">
+  <div class="secret-inner">
+    <div class="secret-letter">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:6px">
+        <span class="badge-earned">secret room unlocked</span>
+        <button class="modal-close" id="secretClose" aria-label="Leave the secret room" style="position:static">✕</button>
+      </div>
+      <h2>The room I built for you</h2>
+      <div class="sl-body" id="secretBody"></div>
+      <p class="letter-sign" id="secretSign">— always yours</p>
+    </div>
+    <div class="secret-side">
+      <figure class="secret-photo" style="margin:0"><img id="secretPhoto" src="assets/images/secret.jpg" alt="A handwritten letter, a dried rose and a ring" /></figure>
+      <div class="voice-card glass">
+        <span class="kicker">a voice note</span>
+        <p class="vc-t" id="voiceTitle">Press play, my love</p>
+        <p class="vc-n" id="voiceNote"></p>
+        <div id="voiceWrap"></div>
+      </div>
+      <button class="btn sm ghost" id="secretLeave">Leave quietly ↺</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════ FINALE ══════════════ -->
+<div id="finale" role="dialog" aria-modal="true" aria-label="The grand finale">
+  <span class="f-bloom a">✿</span><span class="f-bloom b">❀</span><span class="f-bloom c">✾</span><span class="f-bloom d">❁</span>
+  <div class="finale-inner">
+    <svg class="f-heart" viewBox="0 0 100 100" aria-hidden="true"><path fill="url(#heartGrad)" d="M50 86S14 61 14 38.5C14 25 24.5 15 36.5 15c6.9 0 11.3 3.4 13.5 6.2C52.2 18.4 56.6 15 63.5 15 75.5 15 86 25 86 38.5 86 61 50 86 50 86z"/></svg>
+    <h2 class="shine" id="finaleH2">—</h2>
+    <p class="f-l" id="finaleBody"></p>
+    <p class="f-l" id="finaleLove"></p>
+    <p class="f-l f-sign" id="finaleSign"></p>
+    <button class="btn gold f-btn" id="oneMoreKiss">One more kiss?</button>
+    <button class="btn ghost sm f-btn" id="finaleClose" style="transition-delay:4.8s">close gently</button>
+  </div>
+</div>
+
+<div id="kissOverlay" aria-hidden="true">
+  <div class="big-heart">
+    <svg viewBox="0 0 100 100" aria-hidden="true">
+      <path fill="url(#heartGlass)" stroke="rgba(255,255,255,.9)" stroke-width=".8"
+            d="M50 86S14 61 14 38.5C14 25 24.5 15 36.5 15c6.9 0 11.3 3.4 13.5 6.2C52.2 18.4 56.6 15 63.5 15 75.5 15 86 25 86 38.5 86 61 50 86 50 86z"/>
+      <ellipse cx="35" cy="32" rx="7" ry="12" fill="rgba(255,255,255,.55)" transform="rotate(-25 35 32)"/>
+    </svg>
+  </div>
+  <p class="hand" id="kissEcho" style="position:absolute;bottom:14%;left:0;right:0;text-align:center;font-size:1.4rem"></p>
+</div>
+
+<div class="toasts" id="toasts" aria-live="polite"></div>
+<div class="kiss-rain" id="kissRain" aria-hidden="true"></div>
+
+<!-- ══════════════ APP TAB BAR (phones / small tablets) ══════════════ -->
+<nav class="tabbar" id="tabbar" aria-label="Main rooms">
+  <button class="tab-item on" data-tab="universe" aria-current="page">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7.2-4.4-7.2-9.1A4.1 4.1 0 0 1 12 8a4.1 4.1 0 0 1 7.2 2.9C19.2 15.6 12 20 12 20Z"/></svg>
+    <span>Home</span>
+  </button>
+  <button class="tab-item" data-tab="letters" aria-current="false">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5.5" width="18" height="13" rx="2.4"/><path d="M3.6 7.2 12 13l8.4-5.8"/></svg>
+    <span>Letters</span>
+  </button>
+  <button class="tab-item" data-tab="reasons" aria-current="false">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.6l1.5 5.1 5.1 1.5-5.1 1.5L12 16.8l-1.5-5.1L5.4 10.2l5.1-1.5z"/><path d="M18.4 15.4l.7 2.2 2.2.7-2.2.7-.7 2.2-.7-2.2-2.2-.7 2.2-.7z"/></svg>
+    <span>Reasons</span>
+  </button>
+  <button class="tab-item" data-tab="arcade" aria-current="false">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.6" y="7.4" width="18.8" height="9.6" rx="4.6"/><path d="M7.4 10.6v3.2M5.8 12.2h3.2"/><circle cx="16.4" cy="11.4" r="1"/><circle cx="18.2" cy="13.6" r="1"/></svg>
+    <span>Play</span>
+  </button>
+  <button class="tab-item" id="tabMore" aria-label="All rooms">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6.5" cy="7" r="1.3"/><circle cx="12" cy="7" r="1.3"/><circle cx="17.5" cy="7" r="1.3"/><circle cx="6.5" cy="12" r="1.3"/><circle cx="12" cy="12" r="1.3"/><circle cx="17.5" cy="12" r="1.3"/><circle cx="6.5" cy="17" r="1.3"/><circle cx="12" cy="17" r="1.3"/><circle cx="17.5" cy="17" r="1.3"/></svg>
+    <span>More</span>
+  </button>
+</nav>
+
+<!-- ══════════════ INSTALL SHEET ══════════════ -->
+<div class="install-sheet" id="installSheet" role="dialog" aria-label="Add to home screen" aria-modal="false">
+  <div class="install-card">
+    <div class="install-row">
+      <img class="install-icon" src="assets/icons/icon-192.png" alt="" width="46" height="46" />
+      <div style="flex:1 1 140px">
+        <h3>Keep her on your home screen</h3>
+        <p id="installLead">One tap and this lives beside your other apps — full screen, no address bar, works offline.</p>
+      </div>
+    </div>
+    <div class="install-steps" id="installSteps" hidden>
+      <span>1 · Tap <b>Share</b> in Safari</span>
+      <span>2 · Choose <b>Add to Home Screen</b></span>
+      <span>3 · Name it anything you like, then <b>Add</b></span>
+    </div>
+    <div class="install-row">
+      <button class="btn gold sm" id="installGo">Add to home screen</button>
+      <button class="btn sm" id="installNo">Not now</button>
+    </div>
+  </div>
+</div>
+
+<script src="config.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
